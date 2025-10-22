@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黃楷程的網頁</title>
+  <!-- 連結到外部 CSS 檔案 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- 導覽列 -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="news.html">News</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- 照片懸停效果容器 -->
+  <div class="profile-container">
+    <!-- 原始圖片 -->
+    <img src="IMG_8543.JPG" alt="原始照片" class="profile-image">
+    
+    <!-- 滑鼠懸停時顯示的去背圖片，並套用 image map -->
+    <img src="IMG_8543-removebg-preview.png" alt="去背照片" class="profile-image overlay" usemap="#clickable-shape">
+  </div>
+
+  <!-- 定義去背圖片的可點擊區域 -->
+  <map name="clickable-shape">
+    <!-- 這組座標是對圖片可見區域的大致描繪，點擊後會跳轉到 target-page.html -->
+    <area target="_blank" alt="圖案" title="點擊圖案" href="target-page.html" coords="76,4,163,51,202,11,291,15,286,110,217,99,285,153,279,291,52,286,23,153,69,3" shape="poly">
+  </map>
+
+  <div class="instructions">
+    <p>滑鼠移到照片上，並試著點擊圖案本身！</p>
+  </div>
+
+</body>
+</html>
+

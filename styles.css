@@ -1,0 +1,94 @@
+/* 基礎樣式 */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+}
+
+nav {
+  background: #333;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+nav ul li a {
+  display: block;
+  padding: 14px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+nav ul li a.active {
+  background-color: #007BFF;
+}
+
+nav ul li a:hover {
+  background: #111;
+}
+
+/* --- 照片懸停與可點擊區域的 CSS --- */
+
+/* 1. 照片外層容器 */
+.profile-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin-top: 2rem;
+  border-radius: 50%; /* 關鍵：讓容器變成圓形 */
+  overflow: hidden; /* 隱藏超出圓形範圍的圖片部分 */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* 2. 兩張照片的通用樣式 */
+.profile-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 確保圖片填滿容器 */
+  transition: opacity 0.4s ease-in-out; /* 設定淡入淡出的動畫效果 */
+}
+
+/* 3. 覆蓋層 (去背照片) 的初始狀態 */
+.profile-image.overlay {
+  opacity: 0; /* 預設為完全透明 */
+  pointer-events: none; /* 讓它在透明時無法被點擊 */
+}
+
+/* 4. 滑鼠懸停效果 */
+.profile-container:hover .profile-image.overlay {
+  opacity: 1; /* 滑鼠移到容器上時，讓去背照片完全顯示 */
+  pointer-events: auto; /* 同時讓它可以被點擊 */
+}
+
+.profile-container:hover .profile-image:not(.overlay) {
+  opacity: 0; /* 同時隱藏原始照片 */
+}
+
+/* 說明文字 */
+.instructions {
+    margin-top: 2rem;
+    text-align: center;
+    color: #555;
+    font-size: 1.2rem;
+}
+
